@@ -276,7 +276,7 @@ class Entity {
                 if (validDirs.includes(chosenDir)) {
                     this.dir = chosenDir;
                 } else {
-                    this.dir = validDirs[0] || '';
+                    this.dir = ''; // 行けない場合や指定がない場合はその場で停止
                 }
             } else {
                 if (this.pathQueue.length > 0) {
