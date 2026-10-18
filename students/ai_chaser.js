@@ -1,4 +1,4 @@
-GhostRegistry["チェイサー"] = {
+GhostRegistry["chaser"] = {
     color: "red", // 敵の色を指定する
     count: 1, // このアルゴリズムで動く敵の数
     /*

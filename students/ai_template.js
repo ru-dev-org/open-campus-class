@@ -1,4 +1,4 @@
-GhostRegistry["テンプレート"] = {
+GhostRegistry["template"] = {
     color: "red",
     logic: function (myNodeX, myNodeY, playerNodeX, playerNodeY, availableDirs) {
         // 正しいコード（availableDirsの中からランダムに選ぶ）

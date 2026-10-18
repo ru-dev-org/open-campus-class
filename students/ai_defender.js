@@ -1,4 +1,4 @@
-GhostRegistry["守護者"] = {
+GhostRegistry["defender"] = {
     color: "orange",
     count: 2,
     logic: function (myX, myY, pX, pY, dirs) {
