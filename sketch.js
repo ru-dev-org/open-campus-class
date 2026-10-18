@@ -36,6 +36,27 @@ let gameScale = 1;
 let offsetX = 0;
 let offsetY = 0;
 
+let ghostImageCache = {};
+
+function getGhostImage(path) {
+    if (!path) return null;
+    if (ghostImageCache[path] === undefined) {
+        ghostImageCache[path] = loadImage(path, () => {}, () => {
+            ghostImageCache[path] = null;
+        });
+    }
+    return ghostImageCache[path] || null;
+}
+
+function preload() {
+    for (let studentName in GhostRegistry) {
+        let config = GhostRegistry[studentName];
+        if (config.img) {
+            getGhostImage(config.img);
+        }
+    }
+}
+
 function setup() {
     createCanvas(windowWidth, windowHeight);
     updateLayout();
@@ -51,7 +72,8 @@ function setup() {
             ghosts.push(new Ghost(
                 displayName,
                 config.logic,
-                color(config.color || 'red')
+                color(config.color || 'red'),
+                config.img
             ));
         }
     }
@@ -359,9 +381,28 @@ class Entity {
 }
 
 class Ghost extends Entity {
-    constructor(name, aiFunc, col) {
+    constructor(name, aiFunc, col, imgPath = null) {
         super(5, 5, col);
         this.name = name;
         this.aiFunc = aiFunc;
+        this.imgPath = imgPath;
+    }
+
+    draw() {
+        // imgプロパティが指定されている場合は画像を描画
+        if (this.imgPath) {
+            let targetImg = getGhostImage(this.imgPath);
+            if (targetImg) {
+                let size = TILE_SIZE * 0.9;
+                push();
+                imageMode(CENTER);
+                image(targetImg, this.px, this.py, size, size);
+                pop();
+                return;
+            }
+        }
+
+        // img未指定時は従来通りの描画（丸）
+        super.draw();
     }
 }
