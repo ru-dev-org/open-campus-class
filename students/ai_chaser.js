@@ -8,7 +8,10 @@ GhostRegistry["chaser"] = {
     dirs は行ける方向の文字のリスト（'UP', 'DOWN', 'LEFT', 'RIGHT'）
     */
     logic: function (myX, myY, playerX, playerY, dirs) {
-
+        /*
+        以下のコードの//を消してみてください。
+        ・文字の削除はdeleteキーまたはback spaceキー 
+        */
         // if (playerY < myY) {
         //     if (dirs.includes("UP")) {
         //         return "UP"
